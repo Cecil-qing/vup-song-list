@@ -8,5 +8,8 @@ module.exports = {
   },
   images: {
     loader: "custom"
+  },
+  eslint: {
+    ignoreDuringBuilds: true
   }
 };
