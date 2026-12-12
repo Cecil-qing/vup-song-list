@@ -1,6 +1,3 @@
-js
-
-
 let config = {
     Name: "小花杧",
 
