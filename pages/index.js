@@ -11,8 +11,6 @@ import { Button, Col, Container, Form, Offcanvas, Row, Table } from 'react-boots
 import { toast } from 'react-toastify'
 import copy from 'copy-to-clipboard'
 
-import MusicList from '../public/music_list.json'
-
 import Banner from '../components/banner/Banner.component'
 import BannerMobile from '../components/banner/BannerMobile.component'
 import SongDetail from '../components/SongDetail.component'
@@ -38,8 +36,14 @@ export default function Home() {
   const [modalPlayerShow, setPlayerModalShow] = useState(false);
   const [modalPlayerSongName, setPlayerModalSongName] = useState("");
   const [BVID, setBVID] = useState("");
+  const [musicList, setMusicList] = useState([]);
 
   useEffect(() => {
+    //加载歌单数据
+    fetch("/music_list.json")
+      .then((res) => res.json())
+      .then((data) => setMusicList(data))
+      .catch(() => {});
     //检测窗口滚动
     window.addEventListener("scroll", () => {
       if (window.pageYOffset > 600) {
@@ -51,7 +55,7 @@ export default function Home() {
   }, []);
 
   //根据首字母和搜索框进行过滤
-  const filteredSongList = MusicList.filter(
+  const filteredSongList = musicList.filter(
     (song) =>
       //搜索框搜歌名
       (utils.include(song.song_name, searchBox) || utils.include(song.language, searchBox) ||
@@ -115,8 +119,8 @@ export default function Home() {
 
   //随便听听
   const handleRandomSong = () => {
-    let random = Math.floor(1 + Math.random() * MusicList.length);
-    handleClickToCopy(MusicList[random])
+    let random = Math.floor(1 + Math.random() * musicList.length);
+    handleClickToCopy(musicList[random])
   };
 
   //移动端自我介绍off canvas开关
